@@ -1,0 +1,211 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import { cn } from "@/lib/utils";
+import {
+  getCountries,
+  getCountryCallingCode,
+  type CountryCode as LibCountryCode,
+} from "libphonenumber-js";
+
+interface CountryCode {
+  name: string;
+  code: string;
+  dial: string;
+  flag: string;
+}
+
+const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
+
+function getFlag(code: string) {
+  return [...code]
+    .map((character) => String.fromCodePoint(127397 + character.charCodeAt(0)))
+    .join("");
+}
+
+const COUNTRY_CODES: CountryCode[] = getCountries()
+  .map((code: LibCountryCode) => ({
+    name: countryNames.of(code) || code,
+    code,
+    dial: `+${getCountryCallingCode(code)}`,
+    flag: getFlag(code),
+  }))
+  .sort((firstCountry: CountryCode, secondCountry: CountryCode) => {
+    if (firstCountry.code === "AE") return -1;
+    if (secondCountry.code === "AE") return 1;
+    return firstCountry.name.localeCompare(secondCountry.name);
+  });
+
+/**
+ * All known calling codes, longest first, so a UK extension like `+440…`
+ * (a `+44` number whose national part starts with 0) still resolves to `+44`
+ * instead of a shorter prefix such as `+4` or a greedy `\d{1,3}` grab.
+ */
+const KNOWN_DIALS = Array.from(new Set(COUNTRY_CODES.map((c) => c.dial))).sort(
+  (a, b) => b.length - a.length,
+);
+
+function matchDial(value: string): string | undefined {
+  for (const dial of KNOWN_DIALS) {
+    if (value.startsWith(dial)) return dial;
+  }
+  return undefined;
+}
+
+export interface PhoneInputProps {
+  /** Full number including country code, e.g. `+971 50 123 4567`. */
+  value?: string;
+  /** Emits the full number again, always starting with `+<dial>`. */
+  onChange?: (value: string) => void;
+  placeholder?: string;
+  error?: boolean;
+  disabled?: boolean;
+  className?: string;
+  "aria-label"?: string;
+}
+
+function PhoneInput({
+  value = "",
+  onChange,
+  placeholder = "+971 50 123 4567",
+  error,
+  disabled,
+  className,
+  "aria-label": ariaLabel,
+}: PhoneInputProps) {
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const ref = useRef<HTMLDivElement>(null);
+
+  const dial = matchDial(value) ?? "+971";
+  const local = value.slice(dial.length).trim();
+
+  const selected =
+    COUNTRY_CODES.find((c) => c.dial === dial) ?? COUNTRY_CODES[0]!;
+  const filteredCountries = COUNTRY_CODES.filter((country) =>
+    `${country.name} ${country.code} ${country.dial}`
+      .toLowerCase()
+      .includes(search.toLowerCase()),
+  );
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleNumberChange = (raw: string) => {
+    if (!raw.trim()) {
+      onChange?.("");
+      return;
+    }
+    if (raw.startsWith("+")) {
+      onChange?.(raw);
+      return;
+    }
+    onChange?.(`${dial}${raw}`);
+  };
+
+  const handleCountryChange = (newDial: string) => {
+    onChange?.(`${newDial}${local.replace(/\s+/g, "")}`);
+    setOpen(false);
+  };
+
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        "flex items-center w-full bg-canvas-subtle border rounded-[10px] transition-colors",
+        error ? "border-red" : "border-border-subtle",
+        "focus-within:border-gold-deep",
+        disabled && "opacity-50 cursor-not-allowed",
+        className,
+      )}
+    >
+      {/* Country code dropdown */}
+      <div className="relative flex-none">
+        <button
+          type="button"
+          onClick={() => !disabled && setOpen((o) => !o)}
+          disabled={disabled}
+          aria-label={ariaLabel ? `${ariaLabel} country code` : "Country code"}
+          className="flex items-center gap-1.5 pl-3 pr-2 h-full py-2.5 border-r border-border-subtle bg-transparent text-[13px] text-navy cursor-pointer hover:bg-white transition-colors rounded-l-[10px]"
+        >
+          <span className="text-[15px] leading-none">{selected.flag}</span>
+          <span className="text-[13px] text-[#8d8a80]">{selected.dial}</span>
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#8d8a80"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+
+        {open && (
+          <div className="absolute top-full left-0 z-50 mt-1.5 w-64 overflow-hidden rounded-[10px] border border-line bg-white shadow-lg">
+            <div className="border-b border-line bg-cream p-2">
+              <input
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search country or code"
+                aria-label="Search country"
+                className="w-full rounded-lg border border-line bg-canvas-subtle px-2.5 py-2 text-[13px] text-navy outline-none focus:border-gold-deep placeholder:text-[#8d8a80]"
+                autoFocus
+              />
+            </div>
+            <div className="max-h-56 overflow-y-auto">
+              {filteredCountries.map((c) => (
+                <button
+                  key={c.code}
+                  type="button"
+                  onClick={() => handleCountryChange(c.dial)}
+                  className={cn(
+                    "w-full flex items-center gap-2 px-3 py-2 text-[13px] transition-colors cursor-pointer",
+                    c.dial === dial
+                      ? "bg-gold-bg text-gold-deep font-medium"
+                      : "text-navy hover:bg-canvas-subtle",
+                  )}
+                >
+                  <span className="text-[15px] leading-none">{c.flag}</span>
+                  <span className="min-w-0 flex-1 truncate text-left">
+                    {c.name}
+                  </span>
+                  <span className="text-[#8d8a80] text-[11px]">{c.dial}</span>
+                </button>
+              ))}
+              {filteredCountries.length === 0 && (
+                <p className="px-3 py-4 text-center text-[12px] text-[#8d8a80]">
+                  No country found
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Phone number input */}
+      <input
+        type="tel"
+        value={local}
+        onChange={(e) => handleNumberChange(e.target.value)}
+        placeholder={placeholder}
+        disabled={disabled}
+        aria-label={ariaLabel}
+        className="flex-1 min-w-0 px-3 py-2.5 bg-transparent text-[13px] text-navy placeholder-[#8d8a80] outline-none border-none"
+      />
+    </div>
+  );
+}
+
+export { PhoneInput };

@@ -1,0 +1,67 @@
+'use client';
+
+import { forwardRef, type InputHTMLAttributes } from 'react';
+import { cn } from '@/lib/utils';
+
+type InputSize = 'sm' | 'md' | 'lg';
+
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  inputSize?: InputSize;
+  error?: boolean;
+  errorMessage?: string;
+  helperText?: string;
+}
+
+const sizeStyles: Record<InputSize, string> = {
+  sm: 'h-8 px-2.5 text-xs',
+  md: 'h-10 px-3 text-sm',
+  lg: 'h-12 px-4 text-base',
+};
+
+const Input = forwardRef<HTMLInputElement, InputProps>(
+  ({ inputSize = 'md', error, errorMessage, helperText, className, id, ...props }, ref) => {
+    const isError = Boolean(error || errorMessage);
+    const hasHelper = Boolean(errorMessage || helperText);
+    const helperId = id && hasHelper ? `${id}-helper` : undefined;
+
+    const inputNode = (
+      <input
+        ref={ref}
+        id={id}
+        className={cn(
+          'input-base transition-colors duration-150',
+          sizeStyles[inputSize],
+          isError &&
+            'border-rose-400 bg-rose-50/20 text-rose-900 placeholder:text-rose-300 focus:border-rose-500 focus:ring-1 focus:ring-rose-500/25',
+          className
+        )}
+        aria-invalid={isError ? 'true' : undefined}
+        aria-describedby={helperId}
+        {...props}
+      />
+    );
+
+    if (!errorMessage && !helperText) {
+      return inputNode;
+    }
+
+    return (
+      <div className="w-full space-y-1.5">
+        {inputNode}
+        {errorMessage ? (
+          <p id={helperId} className="text-[11.5px] font-medium text-rose-600" role="alert">
+            {errorMessage}
+          </p>
+        ) : (
+          <p id={helperId} className="text-[11.5px] text-slate-500">
+            {helperText}
+          </p>
+        )}
+      </div>
+    );
+  }
+);
+
+Input.displayName = 'Input';
+
+export { Input, type InputProps, type InputSize };
