@@ -25,12 +25,12 @@ export function ProjectOverview({
     <section className="bg-white py-16 sm:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
         <div className="lg:col-span-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-surface-100">
+          <div className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-surface-100">
             <Image
               src={image.src}
               alt={image.alt}
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.015]"
               sizes="(max-width: 1024px) 100vw, 42vw"
             />
           </div>

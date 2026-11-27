@@ -84,7 +84,7 @@ export function LeadCaptureForm({
     <Card className="border-white/15 bg-white text-ink shadow-2xl">
       <CardContent className="p-6 sm:p-8">
         {submitted ? (
-          <div className="flex flex-col items-center py-8 text-center">
+          <div className="motion-safe:animate-scaleIn flex flex-col items-center py-8 text-center">
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-bg text-green">
               <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
             </div>

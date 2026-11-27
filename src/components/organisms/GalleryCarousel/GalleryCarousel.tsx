@@ -24,7 +24,6 @@ export function GalleryCarousel({ slides }: GalleryCarouselProps) {
 
   if (slides.length === 0) return null;
 
-  const current = slides[activeIndex] ?? slides[0]!;
   const prev = () =>
     setActiveIndex((idx) => (idx === 0 ? slides.length - 1 : idx - 1));
   const next = () =>
@@ -50,13 +49,19 @@ export function GalleryCarousel({ slides }: GalleryCarouselProps) {
     >
       <div className="relative overflow-hidden rounded-xl border border-line bg-surface-100">
         <div className="relative aspect-[16/10] w-full">
-          <Image
-            src={current.src}
-            alt={current.alt}
-            fill
-            className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
+          {slides.map((slide, index) => (
+            <Image
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              className={cn(
+                "object-cover transition-opacity duration-300 ease-[var(--ease-out)]",
+                index === activeIndex ? "opacity-100" : "pointer-events-none opacity-0",
+              )}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          ))}
         </div>
 
         <div className="absolute inset-y-0 left-3 flex items-center">
