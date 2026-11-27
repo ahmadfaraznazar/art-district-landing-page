@@ -14,7 +14,7 @@ export interface ProjectOverviewProps {
 }
 
 /**
- * Clean white overview section with architectural photo, copy, and 5 key facts.
+ * Clean white overview section with balanced 65ch measure and 5 key facts.
  */
 export function ProjectOverview({
   description,
@@ -22,10 +22,10 @@ export function ProjectOverview({
   image,
 }: ProjectOverviewProps) {
   return (
-    <section className="bg-white py-14 sm:py-16">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+    <section className="bg-white py-16 sm:py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
         <div className="lg:col-span-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-surface-100">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-surface-100">
             <Image
               src={image.src}
               alt={image.alt}
@@ -37,17 +37,18 @@ export function ProjectOverview({
         </div>
 
         <div className="space-y-6 lg:col-span-7">
-          <Text className="text-[15px] leading-relaxed text-[#3c3c3c]">
+          <Text className="max-w-[65ch] text-base leading-relaxed text-[#3c3c3c]">
             {description}
           </Text>
 
-          <ul className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
             {stats.map((stat) => {
               const IconComponent = stat.icon;
               return (
                 <li key={stat.title} className="flex items-center gap-3">
                   <IconComponent
                     className="h-5 w-5 shrink-0 text-[#37465a]"
+                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                   <Text className="text-sm font-medium text-[#212121]">

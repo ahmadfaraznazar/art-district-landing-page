@@ -18,10 +18,10 @@ export function LocationConnectivity({
   mapImageAlt = "Sonate Residences JVT Location Map",
 }: LocationConnectivityProps) {
   return (
-    <section className="bg-white py-14 sm:py-16">
+    <section className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl space-y-3 text-center">
-          <H2 className="font-display text-2xl font-bold text-[#1a1a1a] sm:text-3xl">
+        <div className="mx-auto max-w-[65ch] space-y-3 text-center">
+          <H2 className="font-display text-2xl font-bold tracking-tight text-[#1a1a1a] sm:text-3xl">
             {title}
           </H2>
           <Text className="text-[15px] leading-relaxed text-[#5d5d5d]">
@@ -29,7 +29,7 @@ export function LocationConnectivity({
           </Text>
         </div>
 
-        <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-surface-100">
+        <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-line bg-surface-100">
           <Image
             src={mapImageSrc}
             alt={mapImageAlt}

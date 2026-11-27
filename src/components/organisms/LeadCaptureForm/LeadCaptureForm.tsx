@@ -155,10 +155,14 @@ export function LeadCaptureForm({
               variant="primary"
               size="lg"
               isLoading={submitting}
-              className="mt-2 w-full bg-[#161616] text-white hover:bg-[#2c2c2c]"
+              className="mt-2 w-full cursor-pointer bg-[#161616] text-white transition-transform duration-150 ease-[var(--ease-out)] hover:bg-[#2c2c2c] active:scale-[0.985]"
             >
               {submitLabel}
             </Button>
+
+            <p className="pt-1 text-center text-[11px] text-slate">
+              Direct developer inquiry • Floor plans &amp; pricing sent on request
+            </p>
           </form>
         )}
       </CardContent>

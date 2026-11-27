@@ -47,6 +47,7 @@ export default function HomePage() {
       hero={{
         title: "Sonate Residences",
         subtitle: "A PROMISE OF A LIFE ELEVATED",
+        valueLine: "Studios & 1–3 BR Apartments in JVT, Dubai • Starting from 800,000 AED",
         backgroundImage: "/images/sonate/hero-bg.jpg",
         brandLogoSrc: "/images/sonate/sonate-logo.png",
         brandLogoAlt: "Sonate Residences",

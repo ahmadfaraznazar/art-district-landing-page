@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -16,7 +16,8 @@ export interface GalleryCarouselProps {
 }
 
 /**
- * Clean 6-slide residence image carousel with prev/next arrows and 6 dots.
+ * Accessible 6-slide residence gallery with 44px touch targets,
+ * keyboard arrow support, and tactile press feedback.
  */
 export function GalleryCarousel({ slides }: GalleryCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -29,9 +30,25 @@ export function GalleryCarousel({ slides }: GalleryCarouselProps) {
   const next = () =>
     setActiveIndex((idx) => (idx === slides.length - 1 ? 0 : idx + 1));
 
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      prev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      next();
+    }
+  };
+
   return (
-    <div>
-      <div className="relative overflow-hidden rounded-lg bg-surface-100">
+    <div
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      aria-roledescription="carousel"
+      aria-label="Residence interior and lifestyle gallery"
+      className="rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#37465a]"
+    >
+      <div className="relative overflow-hidden rounded-xl border border-line bg-surface-100">
         <div className="relative aspect-[16/10] w-full">
           <Image
             src={current.src}
@@ -48,7 +65,7 @@ export function GalleryCarousel({ slides }: GalleryCarouselProps) {
             title="Previous image"
             aria-label="Previous image"
             onClick={prev}
-            className="h-9 w-9 rounded-full border-0 bg-black/50 text-white hover:bg-black/75"
+            className="h-11 w-11 cursor-pointer rounded-full border-0 bg-black/55 text-white transition-transform duration-150 ease-[var(--ease-out)] hover:bg-black/80 active:scale-95"
           />
         </div>
 
@@ -58,13 +75,20 @@ export function GalleryCarousel({ slides }: GalleryCarouselProps) {
             title="Next image"
             aria-label="Next image"
             onClick={next}
-            className="h-9 w-9 rounded-full border-0 bg-black/50 text-white hover:bg-black/75"
+            className="h-11 w-11 cursor-pointer rounded-full border-0 bg-black/55 text-white transition-transform duration-150 ease-[var(--ease-out)] hover:bg-black/80 active:scale-95"
           />
         </div>
+
+        <span
+          aria-live="polite"
+          className="absolute bottom-3 right-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white tabular-nums backdrop-blur-xs"
+        >
+          {activeIndex + 1} / {slides.length}
+        </span>
       </div>
 
       <div
-        className="mt-3.5 flex items-center justify-center gap-2"
+        className="mt-4 flex items-center justify-center gap-2.5"
         role="tablist"
         aria-label="Gallery slides"
       >
@@ -77,10 +101,10 @@ export function GalleryCarousel({ slides }: GalleryCarouselProps) {
             aria-label={`View slide ${index + 1}: ${slide.alt}`}
             onClick={() => setActiveIndex(index)}
             className={cn(
-              "h-2.5 w-2.5 rounded-full transition-colors",
+              "h-2.5 cursor-pointer rounded-full transition-all duration-200 ease-[var(--ease-out)]",
               index === activeIndex
-                ? "bg-[#212121]"
-                : "bg-[#d4d4d4] hover:bg-[#9a9a9a]",
+                ? "w-6 bg-[#212121]"
+                : "w-2.5 bg-[#d4d4d4] hover:bg-[#9a9a9a]",
             )}
           />
         ))}

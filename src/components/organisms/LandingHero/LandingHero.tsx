@@ -7,6 +7,7 @@ import { H1, Text } from "@/components/atoms/Typography";
 export interface LandingHeroProps {
   title: string;
   subtitle: string;
+  valueLine?: string;
   backgroundImage: string;
   brandLogoSrc?: string;
   brandLogoAlt?: string;
@@ -16,11 +17,13 @@ export interface LandingHeroProps {
 }
 
 /**
- * Full-bleed hero matching the exact minimal layout of Sonate Residences.
+ * Full-bleed hero preserving the exact minimal layout of Sonate Residences
+ * with crisp above-the-fold value clarity.
  */
 export function LandingHero({
   title,
   subtitle,
+  valueLine,
   backgroundImage,
   brandLogoSrc,
   brandLogoAlt = "Sonate Residences",
@@ -31,7 +34,7 @@ export function LandingHero({
   return (
     <section
       id="register"
-      className="relative flex min-h-[760px] w-full flex-col justify-between overflow-hidden bg-[#f5f5f5] text-white"
+      className="relative flex min-h-[760px] w-full flex-col justify-between overflow-hidden bg-[#161616] text-white"
     >
       <Image
         src={backgroundImage}
@@ -41,7 +44,10 @@ export function LandingHero({
         className="object-cover object-center"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-black/42" aria-hidden="true" />
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/45 to-black/40"
+        aria-hidden="true"
+      />
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 py-8 sm:px-6 lg:px-8">
         {/* Top brand bar */}
@@ -79,6 +85,11 @@ export function LandingHero({
             <Text className="text-base font-light uppercase tracking-[0.24em] text-white/95 sm:text-lg">
               {subtitle}
             </Text>
+            {valueLine && (
+              <Text className="max-w-lg pt-1 text-sm font-normal tracking-wide text-white/80">
+                {valueLine}
+              </Text>
+            )}
           </div>
 
           <div className="lg:col-span-5">{formSlot}</div>
