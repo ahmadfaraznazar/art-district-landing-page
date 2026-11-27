@@ -24,11 +24,11 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "Sonate Residences | Condor Developers — JVT, Dubai",
-    template: "%s | Sonate Residences",
+    default: "The Arts District by Binghatti | Studios from AED 525K",
+    template: "%s | The Arts District by Binghatti",
   },
   description:
-    "A promise of a life elevated. Wellness-inspired studios and 1–3 bedroom apartments by Condor Developers in Jumeirah Village Triangle, Dubai.",
+    "The Arts District by Binghatti in Al Rowaiyah First, Dubai: studios from AED 525K, 1BR from AED 850K, 2BR from AED 1.3M. From AED 2,500 a month on a 60/40 plan.",
 };
 
 export default function RootLayout({

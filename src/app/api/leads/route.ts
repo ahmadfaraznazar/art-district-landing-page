@@ -50,15 +50,17 @@ export async function POST(request: Request) {
           email,
           phone,
           contractNumber:
-            typeof body.contractNumber === "string" ? body.contractNumber : "O-132082",
+            typeof body.contractNumber === "string"
+              ? body.contractNumber
+              : "ARTS-DISTRICT-BINGHATTI",
           campaignSource:
             typeof body.campaignSource === "string"
               ? body.campaignSource
-              : "O-132082_Condor_Sonate_Residences",
+              : "The_Arts_District_Binghatti",
           campaignMedium:
             typeof body.campaignMedium === "string"
               ? body.campaignMedium
-              : "Web_EN_ROS_Native_LeadGen",
+              : "Web_EN_Native_LeadGen",
           submittedAt: new Date().toISOString(),
         },
       },

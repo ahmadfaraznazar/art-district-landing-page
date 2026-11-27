@@ -4,18 +4,18 @@ import {
   MapPin,
   Building2,
   Banknote,
+  CalendarClock,
   Maximize2,
-  TrendingUp,
-  Waves,
+  Palette,
+  ShoppingBag,
+  GraduationCap,
+  TrainFront,
+  Percent,
+  KeyRound,
   Sparkles,
-  Dumbbell,
-  UtensilsCrossed,
-  Laptop,
-  Baby,
-  Trophy,
-  Film,
   Trees,
-  Sun,
+  Store,
+  ShieldCheck,
 } from "lucide-react";
 import { toast } from "sonner";
 import { LandingPageTemplate } from "@/components/templates/LandingPageTemplate";
@@ -28,9 +28,9 @@ export default function HomePage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...payload,
-        contractNumber: "O-132082",
-        campaignSource: "O-132082_Condor_Sonate_Residences",
-        campaignMedium: "Web_EN_ROS_Native_LeadGen",
+        contractNumber: "ARTS-DISTRICT-BINGHATTI",
+        campaignSource: "The_Arts_District_Binghatti",
+        campaignMedium: "Web_EN_Native_LeadGen",
       }),
     });
 
@@ -45,18 +45,19 @@ export default function HomePage() {
   return (
     <LandingPageTemplate
       hero={{
-        title: "Sonate Residences",
-        subtitle: "A PROMISE OF A LIFE ELEVATED",
-        valueLine: "Studios & 1–3 BR Apartments in JVT, Dubai • Starting from 800,000 AED",
-        backgroundImage: "/images/sonate/hero-bg.jpg",
-        brandLogoSrc: "/images/sonate/sonate-logo.png",
-        brandLogoAlt: "Sonate Residences",
-        developerLogoSrc: "/images/sonate/condor-logo.png",
-        developerLogoAlt: "Condor Developers",
+        title: "The Arts District",
+        subtitle: "BY BINGHATTI • AL ROWAIYAH FIRST, DUBAI",
+        valueLine:
+          "Studios from AED 525K • 1BR from AED 850K • 2BR from AED 1.3M • 60/40 Plan (from AED 2,500/mo)",
+        backgroundImage: "/images/arts-district/hero-bg.webp",
+        brandLogoSrc: "/images/arts-district/wordmark-light.webp",
+        brandLogoAlt: "The Arts District by Binghatti",
+        developerLogoSrc: "/images/arts-district/binghatti-logo.svg",
+        developerLogoAlt: "Binghatti Developers",
       }}
       leadForm={{
-        title: "Register Your Interest",
-        subtitle: "Get floor plans, payment plans & exclusive launch availability.",
+        title: "Register for EOI Day",
+        subtitle: "Claim the 7% early EOI launch offer, floor plans & 60/40 payment schedule.",
         submitLabel: "Register Now",
         thankYouTitle: "Thank You!",
         thankYouMessage: "Your submission has been received.",
@@ -64,60 +65,78 @@ export default function HomePage() {
       }}
       overview={{
         description:
-          "One-of-a-kind development by Condor Developers in Jumeirah Village Triangle, Dubai which invites you to embrace a lifestyle in which every detail is a celebration of well-being. Here, luxury meets serenity, and your home becomes a sanctuary of mindfulness, balance, and belonging. It features a Basement, Ground Floor, 5 Podiums, 31 Floors, and a Roof.",
+          "An art-led master-planned residential community by Binghatti Developers in Al Rowaiyah First, inside Tilal Binghatti. Designed with Ground + 4 Podiums + 14 residential floors, it brings together an iconic art boulevard, integrated retail, a school, and a shopping mall—with flexible 60/40 monthly payment plans starting from AED 2,500 per month.",
         stats: [
-          { icon: MapPin, title: "Jumeirah Village Triangle, Dubai" },
-          { icon: Building2, title: "Studios & 1–3 BR Apartments" },
-          { icon: Banknote, title: "From 800,000 AED" },
-          { icon: Maximize2, title: "435 - 2,307 sq ft" },
-          { icon: TrendingUp, title: "Lucrative ROI" },
+          { icon: MapPin, title: "Al Rowaiyah First, Tilal Binghatti" },
+          { icon: Building2, title: "Studios, 1 & 2 BR Apartments" },
+          { icon: Banknote, title: "From AED 525,000 (AED 485K Cash)" },
+          { icon: CalendarClock, title: "From AED 2,500 / mo (60/40 Plan)" },
+          { icon: Maximize2, title: "370 – 1,240+ sq ft" },
         ],
         image: {
-          src: "/images/sonate/overview-1.jpg",
-          alt: "Sonate Residences architectural exterior",
+          src: "/images/arts-district/overview.webp",
+          alt: "The Arts District by Binghatti master community overview",
         },
       }}
       amenities={{
-        title: "Wellness, Above All",
+        title: "Tilal Binghatti, The Community",
         description:
-          "Sonate Residences reshapes the urban living experience with an unparalleled dedication. Masterfully curated for your utmost satisfaction. At JVT Sonate Residences, your home is a canvas for a life lived in balance.",
+          "A new arts district crafted for modern living and long-term value. Enjoy gallery-inspired architecture, walkable retail, and effortless monthly installments—60% during construction and 40% on completion.",
         amenities: [
-          { icon: Waves, title: "Infinity pool, sun loungers & open cabanas" },
-          { icon: Sparkles, title: "Wellness sanctuary, steam & sauna" },
-          { icon: Dumbbell, title: "Fitness studio & jogging tracks" },
-          { icon: UtensilsCrossed, title: "Fully-equipped kitchen Fragrance garden" },
-          { icon: Laptop, title: "Co-working space" },
-          { icon: Baby, title: "Kid’s play area & kids pool" },
-          { icon: Trophy, title: "Padel court" },
-          { icon: Film, title: "Outdoor cinema" },
-          { icon: Trees, title: "Landscaped rooftop forest garden" },
-          { icon: Sun, title: "Spacious and well lit apartments" },
+          { icon: Palette, title: "The Art Boulevard & cultural promenade" },
+          { icon: ShoppingBag, title: "Integrated community shopping mall" },
+          { icon: GraduationCap, title: "On-site international school" },
+          { icon: Percent, title: "7% early EOI launch offer" },
+          { icon: KeyRound, title: "Book a studio from AED 75K (fees incl.)" },
+          { icon: ShieldCheck, title: "60/40 payment plan (20% down payment)" },
+          { icon: Store, title: "Curated ground & podium retail" },
+          { icon: Trees, title: "Landscaped podium decks & courtyards" },
+          { icon: Sparkles, title: "Contemporary Binghatti interiors" },
+          { icon: TrainFront, title: "Metro Blue Line to Silicon Oasis (2029)" },
         ],
       }}
       gallery={{
         slides: [
-          { src: "/images/sonate/gallery-1.jpg", alt: "Sonate Residences lifestyle view" },
-          { src: "/images/sonate/gallery-2.jpg", alt: "Living room wide view" },
-          { src: "/images/sonate/gallery-3.jpg", alt: "Dining area interior" },
-          { src: "/images/sonate/gallery-4.jpg", alt: "Living area lounge view" },
-          { src: "/images/sonate/gallery-5.jpg", alt: "2 bedroom master suite" },
-          { src: "/images/sonate/gallery-6.jpg", alt: "Wellness sanctuary and lounge" },
+          {
+            src: "/images/arts-district/gallery-1.webp",
+            alt: "The Arts District by Binghatti exterior and boulevard",
+          },
+          {
+            src: "/images/arts-district/gallery-2.webp",
+            alt: "The Arts District residential podium and facade",
+          },
+          {
+            src: "/images/arts-district/gallery-3.webp",
+            alt: "The Arts District contemporary apartment interior",
+          },
+          {
+            src: "/images/arts-district/gallery-4.webp",
+            alt: "The Arts District living space and finishes",
+          },
+          {
+            src: "/images/arts-district/gallery-5.webp",
+            alt: "The Arts District community promenade",
+          },
+          {
+            src: "/images/arts-district/gallery-6.webp",
+            alt: "The Arts District architectural evening view",
+          },
         ],
       }}
       bannerImage={{
-        src: "/images/sonate/banner-break.png",
-        alt: "Sonate Residences architectural showcase",
+        src: "/images/arts-district/banner-break.webp",
+        alt: "The Arts District by Binghatti architectural showcase",
       }}
       location={{
-        title: "Serenity Seamlessly Intertwined with Connectivity",
+        title: "Connected to Everything That Matters",
         description:
-          "Jumeirah Village Triangle (JVT), a haven for growing families and young couples seeking an inclusive lifestyle. This tranquil haven boasts superb schools, making it an ideal location for families with children. The community is designed to cater to every resident, including our furry friends, with nearby pet stores and top-notch veterinary clinics. With seamless access to highways like Sheikh Mohammed Bin Zayed and Al Khail, JVT ensures connectivity for travel needs. Welcome to a life where nature meets everyday living in Dubai’s immersive landscape.",
-        mapImageSrc: "/images/sonate/location-map.webp",
-        mapImageAlt: "Sonate Residences JVT Location Map",
+          "Situated in Al Rowaiyah First inside Tilal Binghatti, near Dubai Silicon Oasis and Dubai Academic City, with direct access to E611, E311, D54, and D77. Reach Meydan in 10 minutes, Dubai International Airport (DXB) in 15 minutes, and Downtown Dubai in 17 minutes—plus future Metro Blue Line connectivity opening in 2029.",
+        mapImageSrc: "/images/arts-district/location-visual.webp",
+        mapImageAlt: "The Arts District by Binghatti location and connectivity",
       }}
       footer={{
-        partnerLogoSrc: "/images/sonate/pf-logo.svg",
-        partnerLogoAlt: "Property Finder",
+        partnerLogoSrc: "/images/arts-district/wordmark-light.webp",
+        partnerLogoAlt: "The Arts District by Binghatti",
       }}
     />
   );

@@ -17,7 +17,7 @@ export interface LandingHeroProps {
 }
 
 /**
- * Full-bleed hero preserving the exact minimal layout of Sonate Residences
+ * Full-bleed hero preserving the minimal 6-section layout
  * with crisp above-the-fold value clarity.
  */
 export function LandingHero({
@@ -26,9 +26,9 @@ export function LandingHero({
   valueLine,
   backgroundImage,
   brandLogoSrc,
-  brandLogoAlt = "Sonate Residences",
+  brandLogoAlt = "The Arts District",
   developerLogoSrc,
-  developerLogoAlt = "Condor Developers",
+  developerLogoAlt = "Binghatti Developers",
   formSlot,
 }: LandingHeroProps) {
   return (
@@ -69,7 +69,7 @@ export function LandingHero({
               alt={developerLogoAlt}
               width={130}
               height={40}
-              className="h-8 w-auto object-contain sm:h-10"
+              className="h-7 w-auto object-contain brightness-0 invert sm:h-9"
               priority
             />
           )}

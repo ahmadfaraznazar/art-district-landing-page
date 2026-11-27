@@ -13,8 +13,8 @@ export interface LandingFooterProps {
  * that focuses the lead form's Name field on arrival.
  */
 export function LandingFooter({
-  partnerLogoSrc = "/images/sonate/pf-logo.svg",
-  partnerLogoAlt = "Property Finder",
+  partnerLogoSrc = "/images/arts-district/wordmark-light.webp",
+  partnerLogoAlt = "The Arts District by Binghatti",
 }: LandingFooterProps) {
   const handleScrollToRegister = () => {
     const prefersReduced =

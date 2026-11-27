@@ -9,13 +9,13 @@ export interface LocationConnectivityProps {
 }
 
 /**
- * Clean white location section matching the target page's JVT copy + map.
+ * Clean white location section with connectivity copy and map/location visual.
  */
 export function LocationConnectivity({
   title,
   description,
   mapImageSrc,
-  mapImageAlt = "Sonate Residences JVT Location Map",
+  mapImageAlt = "The Arts District Location Map",
 }: LocationConnectivityProps) {
   return (
     <section className="bg-white py-16 sm:py-20">
