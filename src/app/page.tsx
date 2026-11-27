@@ -74,7 +74,7 @@ export default function HomePage() {
           { icon: Maximize2, title: "370 – 1,240+ sq ft" },
         ],
         image: {
-          src: "/images/arts-district/overview.webp",
+          src: "/images/arts-district/arts-district-4k.jpg",
           alt: "The Arts District by Binghatti master community overview",
         },
       }}
@@ -98,16 +98,8 @@ export default function HomePage() {
       gallery={{
         slides: [
           {
-            src: "/images/arts-district/arts-district-4k.jpg",
-            alt: "The Arts District by Binghatti 4K architectural view",
-          },
-          {
             src: "/images/arts-district/gallery-1.webp",
             alt: "The Arts District by Binghatti exterior and boulevard",
-          },
-          {
-            src: "/images/arts-district/tilal-community.jpg",
-            alt: "Tilal Binghatti master community panoramic view",
           },
           {
             src: "/images/arts-district/hero-bg.webp",
@@ -116,10 +108,6 @@ export default function HomePage() {
           {
             src: "/images/arts-district/gallery-3.webp",
             alt: "The Arts District contemporary apartment interior",
-          },
-          {
-            src: "/images/arts-district/tilal-architecture.jpg",
-            alt: "Tilal Binghatti residential architecture",
           },
           {
             src: "/images/arts-district/location-visual.webp",
