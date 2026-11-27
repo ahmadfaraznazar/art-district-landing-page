@@ -98,24 +98,32 @@ export default function HomePage() {
       gallery={{
         slides: [
           {
+            src: "/images/arts-district/arts-district-4k.jpg",
+            alt: "The Arts District by Binghatti 4K architectural view",
+          },
+          {
             src: "/images/arts-district/gallery-1.webp",
             alt: "The Arts District by Binghatti exterior and boulevard",
           },
           {
-            src: "/images/arts-district/gallery-2.webp",
-            alt: "The Arts District residential podium and facade",
+            src: "/images/arts-district/tilal-community.jpg",
+            alt: "Tilal Binghatti master community panoramic view",
+          },
+          {
+            src: "/images/arts-district/hero-bg.webp",
+            alt: "The Arts District by Binghatti architectural facade",
           },
           {
             src: "/images/arts-district/gallery-3.webp",
             alt: "The Arts District contemporary apartment interior",
           },
           {
-            src: "/images/arts-district/gallery-4.webp",
-            alt: "The Arts District living space and finishes",
+            src: "/images/arts-district/tilal-architecture.jpg",
+            alt: "Tilal Binghatti residential architecture",
           },
           {
-            src: "/images/arts-district/gallery-5.webp",
-            alt: "The Arts District community promenade",
+            src: "/images/arts-district/location-visual.webp",
+            alt: "The Arts District community and masterplan view",
           },
           {
             src: "/images/arts-district/gallery-6.webp",

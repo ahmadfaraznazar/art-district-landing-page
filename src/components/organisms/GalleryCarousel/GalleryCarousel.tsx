@@ -66,23 +66,23 @@ export function GalleryCarousel({ slides }: GalleryCarouselProps) {
 
         <div className="absolute inset-y-0 left-3 flex items-center">
           <IconButton
-            variant="primary"
+            variant="secondary"
             icon={<ChevronLeft className="h-5 w-5" />}
             title="Previous image"
             aria-label="Previous image"
             onClick={prev}
-            className="h-11 w-11 cursor-pointer rounded-full border border-white/25 bg-[#161616]/80 text-white shadow-md backdrop-blur-xs transition-transform duration-150 ease-[var(--ease-out)] hover:bg-[#161616] active:scale-95"
+            className="h-11 w-11 cursor-pointer rounded-full border border-black/10 bg-white text-[#161616] shadow-md transition-transform duration-150 ease-[var(--ease-out)] hover:bg-white/90 hover:text-black active:scale-95"
           />
         </div>
 
         <div className="absolute inset-y-0 right-3 flex items-center">
           <IconButton
-            variant="primary"
+            variant="secondary"
             icon={<ChevronRight className="h-5 w-5" />}
             title="Next image"
             aria-label="Next image"
             onClick={next}
-            className="h-11 w-11 cursor-pointer rounded-full border border-white/25 bg-[#161616]/80 text-white shadow-md backdrop-blur-xs transition-transform duration-150 ease-[var(--ease-out)] hover:bg-[#161616] active:scale-95"
+            className="h-11 w-11 cursor-pointer rounded-full border border-black/10 bg-white text-[#161616] shadow-md transition-transform duration-150 ease-[var(--ease-out)] hover:bg-white/90 hover:text-black active:scale-95"
           />
         </div>
 
