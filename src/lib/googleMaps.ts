@@ -7,7 +7,7 @@ let googleMapsPromise: Promise<typeof google> | null = null;
 export const GOOGLE_MAPS_API_KEY =
   process.env.NEXT_PUBLIC_GOOGLE_API_KEY ||
   process.env.REACT_APP_MAP_KEY ||
-  "AIzaSyCudAjSbL3FEaxYJpvfKsgXqiTYshPiGP0";
+  "";
 
 /**
  * Ensures Google Maps JavaScript SDK is loaded once and cached.
