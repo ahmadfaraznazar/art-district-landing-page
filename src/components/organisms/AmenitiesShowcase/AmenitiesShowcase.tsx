@@ -1,6 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { FeatureTile } from "@/components/molecules/FeatureTile";
-import { SectionHeading } from "@/components/molecules/SectionHeading";
+import { H2, Text } from "@/components/atoms/Typography";
 
 export interface AmenityItem {
   icon: LucideIcon;
@@ -8,42 +7,44 @@ export interface AmenityItem {
 }
 
 export interface AmenitiesShowcaseProps {
-  eyebrow?: string;
   title: string;
   description: string;
   amenities: AmenityItem[];
 }
 
 /**
- * Wellness-focused amenities grid showcasing resident facilities.
+ * Clean "Wellness, Above All" copy + 10-item amenity list.
  */
 export function AmenitiesShowcase({
-  eyebrow,
   title,
   description,
   amenities,
 }: AmenitiesShowcaseProps) {
   return (
-    <section className="bg-surface-50 py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow={eyebrow}
-          title={title}
-          description={description}
-          align="center"
-        />
+    <div className="space-y-5">
+      <H2 className="font-display text-2xl font-bold text-[#1a1a1a] sm:text-3xl">
+        {title}
+      </H2>
+      <Text className="text-[15px] leading-relaxed text-[#5d5d5d]">
+        {description}
+      </Text>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {amenities.map((amenity) => (
-            <FeatureTile
-              key={amenity.title}
-              icon={amenity.icon}
-              title={amenity.title}
-              variant="amenity"
-            />
-          ))}
-        </div>
-      </div>
-    </section>
+      <ul className="grid grid-cols-1 gap-x-6 gap-y-3 pt-1 sm:grid-cols-2">
+        {amenities.map((amenity) => {
+          const IconComponent = amenity.icon;
+          return (
+            <li key={amenity.title} className="flex items-start gap-2.5">
+              <IconComponent
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#37465a]"
+                aria-hidden="true"
+              />
+              <Text className="text-sm leading-snug text-[#212121]">
+                {amenity.title}
+              </Text>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

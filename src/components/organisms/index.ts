@@ -21,10 +21,7 @@ export { GalleryCarousel } from "./GalleryCarousel";
 export type { GalleryCarouselProps, GallerySlide } from "./GalleryCarousel";
 
 export { LocationConnectivity } from "./LocationConnectivity";
-export type {
-  LocationConnectivityProps,
-  ConnectivityHighlight,
-} from "./LocationConnectivity";
+export type { LocationConnectivityProps } from "./LocationConnectivity";
 
 export { LandingFooter } from "./LandingFooter";
 export type { LandingFooterProps } from "./LandingFooter";
