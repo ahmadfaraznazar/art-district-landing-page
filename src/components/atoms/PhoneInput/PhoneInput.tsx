@@ -165,15 +165,30 @@ function PhoneInput({
         </button>
 
         {open && (
-          <div className="absolute top-full left-0 z-50 mt-1.5 w-64 overflow-hidden rounded-[10px] border border-line bg-white shadow-lg">
-            <div className="border-b border-line bg-cream p-2">
+          <div
+            className={cn(
+              "absolute top-full left-0 z-50 mt-1.5 w-64 overflow-hidden border bg-white shadow-xl",
+              isSharp ? "rounded-[2px] border-[#D4D4D4]" : "rounded-[10px] border-line",
+            )}
+          >
+            <div
+              className={cn(
+                "border-b p-2",
+                isSharp ? "border-[#E5E5E5] bg-[#FAFAFA]" : "border-line bg-cream",
+              )}
+            >
               <input
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search country or code"
                 aria-label="Search country"
-                className="w-full rounded-lg border border-line bg-canvas-subtle px-2.5 py-2 text-[13px] text-navy outline-none focus:border-gold-deep placeholder:text-[#8d8a80]"
+                className={cn(
+                  "w-full border px-2.5 py-2 text-[13px] outline-none",
+                  isSharp
+                    ? "rounded-[2px] border-[#D4D4D4] bg-white text-xs text-[#141414] focus:border-[#141414] placeholder:text-[#8A8A8A]"
+                    : "rounded-lg border-line bg-canvas-subtle text-navy focus:border-gold-deep placeholder:text-[#8d8a80]",
+                )}
                 autoFocus
               />
             </div>
@@ -185,16 +200,27 @@ function PhoneInput({
                   onClick={() => handleCountryChange(c.dial)}
                   className={cn(
                     "w-full flex items-center gap-2 px-3 py-2 text-[13px] transition-colors cursor-pointer",
-                    c.dial === dial
-                      ? "bg-gold-bg text-gold-deep font-medium"
-                      : "text-navy hover:bg-canvas-subtle",
+                    isSharp
+                      ? c.dial === dial
+                        ? "bg-[#141414] text-white font-medium"
+                        : "text-[#141414] hover:bg-[#F4F4F4]"
+                      : c.dial === dial
+                        ? "bg-gold-bg text-gold-deep font-medium"
+                        : "text-navy hover:bg-canvas-subtle",
                   )}
                 >
                   <span className="text-[15px] leading-none">{c.flag}</span>
                   <span className="min-w-0 flex-1 truncate text-left">
                     {c.name}
                   </span>
-                  <span className="text-[#8d8a80] text-[11px]">{c.dial}</span>
+                  <span
+                    className={cn(
+                      "text-[11px]",
+                      isSharp && c.dial === dial ? "text-white/80" : "text-[#8d8a80]",
+                    )}
+                  >
+                    {c.dial}
+                  </span>
                 </button>
               ))}
               {filteredCountries.length === 0 && (

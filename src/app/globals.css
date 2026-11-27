@@ -249,8 +249,8 @@
 
   /* Selection */
   ::selection {
-    background-color: var(--color-gold-deep);
-    color: white;
+    background-color: #141414;
+    color: #ffffff;
   }
 }
 
