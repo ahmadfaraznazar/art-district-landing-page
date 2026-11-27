@@ -34,20 +34,19 @@ export function LandingHero({
   return (
     <section
       id="register"
-      className="relative flex min-h-[760px] w-full flex-col justify-between overflow-hidden bg-[#161616] text-white"
+      className="relative z-20 flex min-h-[760px] w-full flex-col justify-between bg-[#161616] text-white"
     >
-      <Image
-        src={backgroundImage}
-        alt={title}
-        fill
-        priority
-        className="object-cover object-center"
-        sizes="100vw"
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/45 to-black/40"
-        aria-hidden="true"
-      />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <Image
+          src={backgroundImage}
+          alt={title}
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/45 to-black/40" />
+      </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 py-8 sm:px-6 lg:px-8">
         {/* Top brand bar */}
