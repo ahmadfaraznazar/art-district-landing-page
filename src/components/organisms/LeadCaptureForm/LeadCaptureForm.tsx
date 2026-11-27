@@ -2,41 +2,54 @@
 
 import { useState, type FormEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
-import { Card, CardContent } from "@/components/atoms/Card";
-import { Button } from "@/components/atoms/Button";
+import { Input } from "@/components/atoms/Input";
 import { PhoneInput } from "@/components/atoms/PhoneInput";
 import { H3, Text } from "@/components/atoms/Typography";
-import { FormField } from "@/components/molecules/FormField";
 
 export interface LeadPayload {
   name: string;
   email: string;
   phone: string;
+  iAmA: string;
+  preferredTimeline: string;
+  message: string;
 }
 
 export interface LeadCaptureFormProps {
+  eyebrow?: string;
   title?: string;
-  subtitle?: string;
   submitLabel?: string;
   thankYouTitle?: string;
   thankYouMessage?: string;
   onSubmit: (payload: LeadPayload) => Promise<void>;
 }
 
+const ROLE_OPTIONS = ["Potential Buyer", "Investor", "Agent / Broker"] as const;
+const TIMELINE_OPTIONS = [
+  "Immediately",
+  "Within 30 Days",
+  "Within 45 Days",
+  "Not decided Yet",
+] as const;
+
 /**
- * Lead generation form card reusing FormField, PhoneInput, Card, and Button.
+ * Lead capture form matching the exact layout, fields, and sharp styling
+ * of the reference registration form.
  */
 export function LeadCaptureForm({
-  title = "Register Your Interest",
-  subtitle = "Receive floor plans, pricing & exclusive launch offers.",
-  submitLabel = "Register Now",
+  eyebrow = "AL ROWAIYAH FIRST, DUBAI",
+  title = "REGISTER YOUR INTEREST",
+  submitLabel = "SUBMIT",
   thankYouTitle = "Thank You!",
-  thankYouMessage = "Your submission has been received. Our property specialist will contact you shortly.",
+  thankYouMessage = "Your submission has been received.",
   onSubmit,
 }: LeadCaptureFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("+971 ");
+  const [iAmA, setIAmA] = useState<string>(ROLE_OPTIONS[0]);
+  const [preferredTimeline, setPreferredTimeline] = useState<string>(TIMELINE_OPTIONS[0]);
+  const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Partial<Record<keyof LeadPayload, string>>>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -45,7 +58,7 @@ export function LeadCaptureForm({
   const validate = (): boolean => {
     const nextErrors: Partial<Record<keyof LeadPayload, string>> = {};
     if (!name.trim() || name.trim().length < 2) {
-      nextErrors.name = "Please enter your full name.";
+      nextErrors.name = "Please enter your name.";
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       nextErrors.email = "Please enter a valid email address.";
@@ -69,6 +82,9 @@ export function LeadCaptureForm({
         name: name.trim(),
         email: email.trim(),
         phone: phone.trim(),
+        iAmA,
+        preferredTimeline,
+        message: message.trim(),
       });
       setSubmitted(true);
     } catch (err: unknown) {
@@ -81,68 +97,153 @@ export function LeadCaptureForm({
   };
 
   return (
-    <Card className="border-white/15 bg-white text-ink shadow-2xl">
-      <CardContent className="p-6 sm:p-8">
-        {submitted ? (
-          <div className="motion-safe:animate-scaleIn flex flex-col items-center py-8 text-center">
-            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-bg text-green">
-              <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
-            </div>
-            <H3 className="font-display text-2xl font-bold text-ink">
-              {thankYouTitle}
-            </H3>
-            <Text className="mt-2 max-w-xs text-slate">
-              {thankYouMessage}
-            </Text>
+    <div className="rounded-[3px] border border-black/10 bg-white p-6 shadow-2xl sm:p-8">
+      {submitted ? (
+        <div className="motion-safe:animate-scaleIn flex flex-col items-center py-10 text-center">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-bg text-green">
+            <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
           </div>
-        ) : (
+          <H3 className="font-display text-2xl font-semibold uppercase tracking-wider text-[#141414]">
+            {thankYouTitle}
+          </H3>
+          <Text className="mt-2 max-w-xs text-xs text-[#555555]">
+            {thankYouMessage}
+          </Text>
+        </div>
+      ) : (
+        <>
+          <div className="mb-6 text-center">
+            {eyebrow && (
+              <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#37465a]">
+                {eyebrow}
+              </span>
+            )}
+            <h2 className="font-display text-2xl font-semibold uppercase tracking-wider text-[#141414] sm:text-3xl">
+              {title}
+            </h2>
+          </div>
+
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-            <div className="space-y-1">
-              <H3 className="font-display text-xl font-bold text-ink sm:text-2xl">
-                {title}
-              </H3>
-              <Text className="text-slate">
-                {subtitle}
-              </Text>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="lead-name" className="mb-1 block text-xs text-[#333333]">
+                  Name
+                </label>
+                <Input
+                  id="lead-name"
+                  variant="sharp"
+                  type="text"
+                  required
+                  placeholder="Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  error={!!errors.name}
+                  disabled={submitting}
+                />
+                {errors.name && (
+                  <p className="mt-1 text-[11px] text-red" role="alert">
+                    {errors.name}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="lead-email" className="mb-1 block text-xs text-[#333333]">
+                  Email
+                </label>
+                <Input
+                  id="lead-email"
+                  variant="sharp"
+                  type="email"
+                  required
+                  placeholder="Email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  error={!!errors.email}
+                  disabled={submitting}
+                />
+                {errors.email && (
+                  <p className="mt-1 text-[11px] text-red" role="alert">
+                    {errors.email}
+                  </p>
+                )}
+              </div>
             </div>
 
-            <FormField
-              id="lead-name"
-              label="Name"
-              placeholder="Enter your full name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              error={errors.name}
-              required
-              disabled={submitting}
-            />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="lead-phone" className="mb-1 block text-xs text-[#333333]">
+                  Phone
+                </label>
+                <PhoneInput
+                  variant="sharp"
+                  aria-label="Phone"
+                  placeholder="Phone"
+                  value={phone}
+                  onChange={setPhone}
+                  error={!!errors.phone}
+                  disabled={submitting}
+                />
+                {errors.phone && (
+                  <p className="mt-1 text-[11px] text-red" role="alert">
+                    {errors.phone}
+                  </p>
+                )}
+              </div>
 
-            <FormField
-              id="lead-email"
-              label="Email"
-              type="email"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              error={errors.email}
-              required
-              disabled={submitting}
-            />
+              <div>
+                <label htmlFor="lead-role" className="mb-1 block text-xs text-[#333333]">
+                  I Am A
+                </label>
+                <select
+                  id="lead-role"
+                  value={iAmA}
+                  onChange={(e) => setIAmA(e.target.value)}
+                  disabled={submitting}
+                  className="h-10 w-full cursor-pointer rounded-[2px] border border-[#D4D4D4] bg-white px-3 text-base text-[#141414] transition-colors focus:border-[#141414] focus:outline-none sm:text-xs"
+                >
+                  {ROLE_OPTIONS.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
 
-            <FormField
-              id="lead-phone"
-              label="Phone"
-              error={errors.phone}
-              required
-            >
-              <PhoneInput
-                aria-label="Phone"
-                value={phone}
-                onChange={setPhone}
-                error={!!errors.phone}
+            <div>
+              <label htmlFor="lead-timeline" className="mb-1 block text-xs text-[#333333]">
+                Preferred Investment Timeline
+              </label>
+              <select
+                id="lead-timeline"
+                value={preferredTimeline}
+                onChange={(e) => setPreferredTimeline(e.target.value)}
                 disabled={submitting}
+                className="h-10 w-full cursor-pointer rounded-[2px] border border-[#D4D4D4] bg-white px-3 text-base text-[#141414] transition-colors focus:border-[#141414] focus:outline-none sm:text-xs"
+              >
+                {TIMELINE_OPTIONS.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="lead-message" className="mb-1 block text-xs text-[#333333]">
+                Message
+              </label>
+              <textarea
+                id="lead-message"
+                rows={3}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                disabled={submitting}
+                placeholder="Something specific in mind? Tell us here."
+                className="w-full resize-none rounded-[2px] border border-[#D4D4D4] bg-white p-3 text-base text-[#141414] placeholder-[#8A8A8A] transition-colors focus:border-[#141414] focus:outline-none sm:text-xs"
               />
-            </FormField>
+            </div>
 
             {serverError && (
               <p className="text-xs font-medium text-red" role="alert">
@@ -150,22 +251,16 @@ export function LeadCaptureForm({
               </p>
             )}
 
-            <Button
+            <button
               type="submit"
-              variant="primary"
-              size="lg"
-              isLoading={submitting}
-              className="mt-2 w-full cursor-pointer bg-[#161616] text-white transition-transform duration-150 ease-[var(--ease-out)] hover:bg-[#2c2c2c] active:scale-[0.985]"
+              disabled={submitting}
+              className="mt-2 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-[#141414] text-xs font-semibold uppercase tracking-widest text-white transition-all hover:bg-[#2a2a2a] active:scale-[0.99] active:bg-black disabled:cursor-not-allowed disabled:opacity-70"
             >
-              {submitLabel}
-            </Button>
-
-            <p className="pt-1 text-center text-[11px] text-slate">
-              Direct developer inquiry • Floor plans &amp; pricing sent on request
-            </p>
+              <span>{submitting ? "SUBMITTING..." : submitLabel}</span>
+            </button>
           </form>
-        )}
-      </CardContent>
-    </Card>
+        </>
+      )}
+    </div>
   );
 }

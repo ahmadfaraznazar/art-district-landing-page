@@ -4,6 +4,9 @@ interface LeadRequestBody {
   name?: unknown;
   email?: unknown;
   phone?: unknown;
+  iAmA?: unknown;
+  preferredTimeline?: unknown;
+  message?: unknown;
   contractNumber?: unknown;
   campaignSource?: unknown;
   campaignMedium?: unknown;
@@ -49,6 +52,12 @@ export async function POST(request: Request) {
           name,
           email,
           phone,
+          iAmA: typeof body.iAmA === "string" ? body.iAmA : "Potential Buyer",
+          preferredTimeline:
+            typeof body.preferredTimeline === "string"
+              ? body.preferredTimeline
+              : "Immediately",
+          message: typeof body.message === "string" ? body.message.trim() : "",
           contractNumber:
             typeof body.contractNumber === "string"
               ? body.contractNumber

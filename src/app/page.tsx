@@ -56,9 +56,9 @@ export default function HomePage() {
         developerLogoAlt: "Binghatti Developers",
       }}
       leadForm={{
-        title: "Register for EOI Day",
-        subtitle: "Claim the 7% early EOI launch offer, floor plans & 60/40 payment schedule.",
-        submitLabel: "Register Now",
+        eyebrow: "AL ROWAIYAH FIRST, DUBAI",
+        title: "REGISTER YOUR INTEREST",
+        submitLabel: "SUBMIT",
         thankYouTitle: "Thank You!",
         thankYouMessage: "Your submission has been received.",
         onSubmit: handleLeadSubmit,

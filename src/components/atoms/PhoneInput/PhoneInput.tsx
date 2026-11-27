@@ -58,6 +58,7 @@ export interface PhoneInputProps {
   /** Emits the full number again, always starting with `+<dial>`. */
   onChange?: (value: string) => void;
   placeholder?: string;
+  variant?: "default" | "sharp";
   error?: boolean;
   disabled?: boolean;
   className?: string;
@@ -68,6 +69,7 @@ function PhoneInput({
   value = "",
   onChange,
   placeholder = "+971 50 123 4567",
+  variant = "default",
   error,
   disabled,
   className,
@@ -115,28 +117,39 @@ function PhoneInput({
     setOpen(false);
   };
 
+  const isSharp = variant === "sharp";
+
   return (
     <div
       ref={ref}
       className={cn(
-        "flex items-center w-full bg-canvas-subtle border rounded-[10px] transition-colors",
-        error ? "border-red" : "border-border-subtle",
-        "focus-within:border-gold-deep",
+        "flex items-center w-full border transition-colors",
+        isSharp
+          ? "h-10 bg-white rounded-[2px] focus-within:border-[#141414]"
+          : "bg-canvas-subtle rounded-[10px] focus-within:border-gold-deep",
+        error ? "border-red" : isSharp ? "border-[#D4D4D4]" : "border-border-subtle",
         disabled && "opacity-50 cursor-not-allowed",
         className,
       )}
     >
       {/* Country code dropdown */}
-      <div className="relative flex-none">
+      <div className="relative flex-none h-full">
         <button
           type="button"
           onClick={() => !disabled && setOpen((o) => !o)}
           disabled={disabled}
           aria-label={ariaLabel ? `${ariaLabel} country code` : "Country code"}
-          className="flex items-center gap-1.5 pl-3 pr-2 h-full py-2.5 border-r border-border-subtle bg-transparent text-[13px] text-navy cursor-pointer hover:bg-white transition-colors rounded-l-[10px]"
+          className={cn(
+            "flex items-center gap-1.5 h-full border-r cursor-pointer transition-colors select-none",
+            isSharp
+              ? "px-2.5 bg-[#FAFAFA] hover:bg-[#F0F0F0] border-[#D4D4D4] text-xs text-[#141414] rounded-l-[2px]"
+              : "pl-3 pr-2 py-2.5 border-border-subtle bg-transparent text-[13px] text-navy hover:bg-white rounded-l-[10px]",
+          )}
         >
-          <span className="text-[15px] leading-none">{selected.flag}</span>
-          <span className="text-[13px] text-[#8d8a80]">{selected.dial}</span>
+          <span className="text-sm leading-none flex-none">{selected.flag}</span>
+          <span className={cn("flex-none", isSharp ? "font-mono text-xs text-[#555555]" : "text-[13px] text-[#8d8a80]")}>
+            {selected.dial}
+          </span>
           <svg
             width="10"
             height="10"
@@ -202,7 +215,12 @@ function PhoneInput({
         placeholder={placeholder}
         disabled={disabled}
         aria-label={ariaLabel}
-        className="flex-1 min-w-0 px-3 py-2.5 bg-transparent text-[13px] text-navy placeholder-[#8d8a80] outline-none border-none"
+        className={cn(
+          "flex-1 min-w-0 h-full px-3 bg-transparent outline-none border-none transition-colors",
+          isSharp
+            ? "text-base sm:text-xs text-[#1A1A1A] placeholder-[#999999]"
+            : "py-2.5 text-[13px] text-navy placeholder-[#8d8a80]",
+        )}
       />
     </div>
   );

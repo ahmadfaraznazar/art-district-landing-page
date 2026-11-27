@@ -77,7 +77,7 @@ export function LandingHero({
 
         {/* Hero main content + Lead form */}
         <div className="my-auto grid items-center gap-10 py-10 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-4 lg:col-span-7">
+          <div className="space-y-4 lg:col-span-6">
             <H1 className="font-display text-4xl font-light uppercase tracking-[0.14em] text-white sm:text-5xl">
               {title}
             </H1>
@@ -91,7 +91,7 @@ export function LandingHero({
             )}
           </div>
 
-          <div className="lg:col-span-5">{formSlot}</div>
+          <div className="lg:col-span-6">{formSlot}</div>
         </div>
 
         <div className="h-2" aria-hidden="true" />
