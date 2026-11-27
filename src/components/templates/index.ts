@@ -1,2 +1,3 @@
 // Templates — Page structure layouts
-export {};
+export { LandingPageTemplate } from "./LandingPageTemplate";
+export type { LandingPageTemplateProps } from "./LandingPageTemplate";

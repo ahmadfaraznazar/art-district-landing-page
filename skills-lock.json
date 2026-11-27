@@ -1,6 +1,48 @@
 {
   "version": 2,
   "skills": {
+    "awwwards-landing-page": {
+      "source": "rebyteai-template/rebyte-skills",
+      "commit": "0062e44684f109fb580e67fe600f581e01fa7209",
+      "sourceType": "github",
+      "skillPath": "awwwards-landing-page/SKILL.md",
+      "computedHash": "018cdc08a622c49a6b1c84a6af5e65b59a71b99fdf47b3be83e899ca88435f42"
+    },
+    "color-expert": {
+      "source": "meodai/skill.color-expert",
+      "commit": "5bf7c7704d56bccc6aeea38c36bcf449abe56a6c",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "3a9c503277b6e29765655879003748019e10a7da1264963813f5268ac0d1f283"
+    },
+    "copy-editing": {
+      "source": "coreyhaines31/marketingskills",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "sourceType": "github",
+      "skillPath": "skills/copy-editing/SKILL.md",
+      "computedHash": "faf2d2cb156cdebe9b7ad16df2d25e42494e6069b33f237f5cdd24b04853636b"
+    },
+    "copywriting": {
+      "source": "coreyhaines31/marketingskills",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "sourceType": "github",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "computedHash": "6b86be15d7e8397c27d339fbcbf72718854f96f096ca617889e45b5b8174c393"
+    },
+    "create-website": {
+      "source": "wondelai/skills",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "create-website/SKILL.md",
+      "computedHash": "f165bf4375167da877f0a8934c07607f78919f14d664e4890059104bb6f589dc"
+    },
+    "cro": {
+      "source": "coreyhaines31/marketingskills",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "sourceType": "github",
+      "skillPath": "skills/cro/SKILL.md",
+      "computedHash": "cc8040529654755144b4dedce5f075ead4667969978257596a05fa4282a5b42f"
+    },
     "dashboard-builder": {
       "source": "affaan-m/ECC",
       "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
@@ -17,10 +59,10 @@
     },
     "design-system": {
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "commit": "2de1134dc4d1cfe112934611ae5803ae17a1bd7e",
+      "commit": "11ca2b3bdd555649f278ee348c32a9302b24dcf1",
       "sourceType": "github",
       "skillPath": ".claude/skills/design-system/SKILL.md",
-      "computedHash": "9efdc106c73d8d298b5a90d55c56995840a37f754fb9d498d14e6562bdaadc23"
+      "computedHash": "9d5c24edd9030632a5fbe859c2b74758433e8788111bd77a25539ee018062c65"
     },
     "emil-design-eng": {
       "source": "emilkowalski/skills",
@@ -43,6 +85,20 @@
       "skillPath": "skills/i-have-adhd/SKILL.md",
       "computedHash": "894c54f32643b3ff9f626bbb758f12a704c354dbf8ce6b4939f7971a16827ae1"
     },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "ba5494cb853df34dc3284176083f954829717c42474107d5d01934b2f43930b4"
+    },
+    "improve-website": {
+      "source": "wondelai/skills",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "improve-website/SKILL.md",
+      "computedHash": "76c8280e7601b3c2384a07b0d5146179f2642d803a1d1e983b28dd64d73085fc"
+    },
     "kpi-dashboard-design": {
       "source": "wshobson/agents",
       "commit": "42203085cfc5736204bf0f6d436dff7e1da0bf3f",
@@ -50,9 +106,44 @@
       "skillPath": "plugins/business-analytics/skills/kpi-dashboard-design/SKILL.md",
       "computedHash": "2ef14e74c531b56105ec44299b71fca9ecd43ae0ce6f393b5a1c7f97b2b3da90"
     },
+    "landing-page": {
+      "source": "MengTo/Skills",
+      "commit": "3a8517e09e9a258a8b8a1dfdb71579abe75f1c22",
+      "sourceType": "github",
+      "skillPath": "agent-skills/web-design/landing-page/SKILL.md",
+      "computedHash": "520f9faeccf4a13c230b8357a5812e87eb4b20694b667055b2af5bf157fed896"
+    },
+    "landing-page-conversion-audit": {
+      "source": "autonnel/autonnel-skills",
+      "commit": "9749eef7d6a2b31b7e961efc7940b4986f39583f",
+      "sourceType": "github",
+      "skillPath": "landing-page-conversion-audit/SKILL.md",
+      "computedHash": "1e046376acd2798b92ae506b243e472c938223047a5d69f2845b29888f26e674"
+    },
+    "landing-page-copywriter": {
+      "source": "OneWave-AI/claude-skills",
+      "commit": "b2267d9171af4f56848d82992381b20b89b44056",
+      "sourceType": "github",
+      "skillPath": "landing-page-copywriter/SKILL.md",
+      "computedHash": "0b1d5dbb0f6829822b60421ad0f825e859002cc3b272a3c54eff24a5b88ca971"
+    },
+    "landing-page-design": {
+      "source": "101-skills/superpowers",
+      "commit": "13ccb5ea05deaa3ff9c8ba5c78d1e37756cc14b5",
+      "sourceType": "github",
+      "skillPath": "guides/design/landing-page-design/SKILL.md",
+      "computedHash": "eb618aebcc80c8d5e675c75b4fbe22448d256c468e56380f2280a85e4876d84c"
+    },
+    "marketing-psychology": {
+      "source": "coreyhaines31/marketingskills",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "sourceType": "github",
+      "skillPath": "skills/marketing-psychology/SKILL.md",
+      "computedHash": "9542dca644cf683b8d171b962054679a51b2e740bfad0692c2edcfd85d129c9c"
+    },
     "microinteractions": {
       "source": "wondelai/skills",
-      "commit": "c5265583b1a9740f06831e1d3e89b35bba3eb430",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
       "sourceType": "github",
       "skillPath": "microinteractions/SKILL.md",
       "computedHash": "b700f050fe93f71f4588d0a8ec9992c5d7476128b16fcd011268f884010d6292"
@@ -66,17 +157,17 @@
     },
     "ui-styling": {
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "commit": "2de1134dc4d1cfe112934611ae5803ae17a1bd7e",
+      "commit": "11ca2b3bdd555649f278ee348c32a9302b24dcf1",
       "sourceType": "github",
       "skillPath": ".claude/skills/ui-styling/SKILL.md",
-      "computedHash": "a598d8ad69832a394d4040e4c94e4b9c7b8daf2b1fdca050929058f7b70bc816"
+      "computedHash": "3f83a2e04d71198be3095a47555d35822e43b6e2015e95b5a4cd2bd8177ae2e0"
     },
     "ui-ux-pro-max": {
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "commit": "2de1134dc4d1cfe112934611ae5803ae17a1bd7e",
+      "commit": "11ca2b3bdd555649f278ee348c32a9302b24dcf1",
       "sourceType": "github",
       "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
-      "computedHash": "605686282fb6812d8e3f4b1a06c9fb8ba7be4d7395090f41f221a9ba5a3dbe6b"
+      "computedHash": "e960cc1c18fed7c3a88e4c2129157e35939e5e039b44b1e8d6b333fafa7653bb"
     }
   }
 }

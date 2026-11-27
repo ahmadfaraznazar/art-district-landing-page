@@ -40,3 +40,9 @@ export type {
   FiltersDropdownProps,
   DropdownFilterItem,
 } from "./FiltersDropdown";
+
+export { FeatureTile } from "./FeatureTile";
+export type { FeatureTileProps } from "./FeatureTile";
+
+export { SectionHeading } from "./SectionHeading";
+export type { SectionHeadingProps } from "./SectionHeading";
